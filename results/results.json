@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "n_train": 21300,
+    "n_val": 5340,
+    "n_test": 12630,
+    "seed": 0,
+    "synthetic": false
+  },
+  "models": {
+    "Majority class": {
+      "clean": {
+        "accuracy": 0.057007125890736345,
+        "macro_f1": 0.002508492291612229
+      }
+    },
+    "HOG+SVM": {
+      "clean": {
+        "accuracy": 0.8969121140142517,
+        "macro_f1": 0.8720426158416332
+      },
+      "robust": {
+        "clean": {
+          "accuracy": 0.8969121140142517,
+          "macro_f1": 0.8720426158416332
+        },
+        "dark": {
+          "accuracy": 0.8909738717339667,
+          "macro_f1": 0.8709252277962826
+        },
+        "bright": {
+          "accuracy": 0.8197149643705464,
+          "macro_f1": 0.7848891339824123
+        },
+        "noise": {
+          "accuracy": 0.4600158353127474,
+          "macro_f1": 0.4225383700552984
+        },
+        "blur": {
+          "accuracy": 0.6247822644497228,
+          "macro_f1": 0.5711628033897477
+        },
+        "occlusion": {
+          "accuracy": 0.6435471100554236,
+          "macro_f1": 0.5959102997574154
+        }
+      }
+    },
+    "Small CNN (scratch)": {
+      "clean": {
+        "accuracy": 0.9826603325415677,
+        "macro_f1": 0.9725189340188477
+      },
+      "val_acc": 0.9932584269662922,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 2.410457060504967,
+          "val_acc": 0.7037453183520599
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8304719481221947,
+          "val_acc": 0.9279026217228464
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5920592166112623,
+          "val_acc": 0.9389513108614232
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.5187791996606639,
+          "val_acc": 0.9677902621722847
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4710658684694711,
+          "val_acc": 0.9833333333333333
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.4520856772454132,
+          "val_acc": 0.9911985018726591
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.4336806068062223,
+          "val_acc": 0.9760299625468165
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.42243529566017113,
+          "val_acc": 0.9904494382022472
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.4168463753758462,
+          "val_acc": 0.9932584269662922
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.4118664581786859,
+          "val_acc": 0.9928838951310861
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.40956236692101744,
+          "val_acc": 0.9921348314606742
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.40744625149758207,
+          "val_acc": 0.9925093632958801
+        }
+      ],
+      "robust": {
+        "clean": {
+          "accuracy": 0.9826603325415677,
+          "macro_f1": 0.9725189340188477
+        },
+        "dark": {
+          "accuracy": 0.9626286619160729,
+          "macro_f1": 0.9549880318416888
+        },
+        "bright": {
+          "accuracy": 0.9416468725257324,
+          "macro_f1": 0.9240278266006621
+        },
+        "noise": {
+          "accuracy": 0.7556611243072051,
+          "macro_f1": 0.769272712077495
+        },
+        "blur": {
+          "accuracy": 0.9039588281868567,
+          "macro_f1": 0.8665322303576474
+        },
+        "occlusion": {
+          "accuracy": 0.8024544734758512,
+          "macro_f1": 0.7826702020873665
+        }
+      }
+    }
+  },
+  "rule_based": {
+    "group_acc": 0.3752177355502771,
+    "robust_group_acc": {
+      "clean": 0.3752177355502771,
+      "dark": 0.22137767220902613,
+      "bright": 0.32565320665083136,
+      "noise": 0.34133016627078383,
+      "blur": 0.26848772763262074,
+      "occlusion": 0.34410134600158354
+    }
+  },
+  "selected_model_file": "results/small_cnn.pt",
+  "selected_model": "Small CNN (scratch)",
+  "fail_fig": true,
+  "top_confusions": [
+    {
+      "true": "Right-of-way at junction",
+      "pred": "Ice/snow",
+      "count": 31
+    },
+    {
+      "true": "Ice/snow",
+      "pred": "Slippery road",
+      "count": 23
+    },
+    {
+      "true": "Pedestrians",
+      "pred": "Speed 80",
+      "count": 23
+    },
+    {
+      "true": "Ice/snow",
+      "pred": "Right-of-way at junction",
+      "count": 19
+    },
+    {
+      "true": "Bumpy road",
+      "pred": "Road work",
+      "count": 16
+    },
+    {
+      "true": "Speed 60",
+      "pred": "Speed 80",
+      "count": 11
+    },
+    {
+      "true": "Speed 120",
+      "pred": "Speed 80",
+      "count": 9
+    },
+    {
+      "true": "General caution",
+      "pred": "Right-of-way at junction",
+      "count": 5
+    }
+  ],
+  "worst_classes": [
+    {
+      "name": "Pedestrians",
+      "recall": 0.6
+    },
+    {
+      "name": "Ice/snow",
+      "recall": 0.68
+    },
+    {
+      "name": "Bumpy road",
+      "recall": 0.8666666666666667
+    },
+    {
+      "name": "Double curve",
+      "recall": 0.9222222222222223
+    },
+    {
+      "name": "Right-of-way at junction",
+      "recall": 0.9261904761904762
+    }
+  ],
+  "group_acc": {
+    "Rule-based (no ML)": 0.3752177355502771,
+    "HOG+SVM": 0.9804433887569279,
+    "Small CNN (scratch)": 0.9960411718131433
+  },
+  "runtime_sec": 1444.1
+}
